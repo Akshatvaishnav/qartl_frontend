@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1019;
+  --bg-soft: #101827;
+  --surface: rgba(17, 25, 39, 0.72);
+  --surface-strong: rgba(24, 34, 52, 0.82);
+  --surface-muted: rgba(255, 255, 255, 0.055);
+  --border: rgba(226, 237, 255, 0.13);
+  --border-strong: rgba(126, 211, 255, 0.28);
+  --text: #eef6ff;
+  --text-muted: rgba(238, 246, 255, 0.66);
+  --text-soft: rgba(238, 246, 255, 0.48);
+  --accent: #56d8ff;
+  --accent-2: #69e7b0;
+  --accent-3: #f2c86c;
+  --danger: #ff5f7e;
+  --glow: rgba(86, 216, 255, 0.22);
+  --shadow-soft: 0 22px 70px rgba(0, 0, 0, 0.34);
+  --shadow-hover: 0 26px 78px rgba(3, 12, 25, 0.42);
+  --grid-line: rgba(226, 237, 255, 0.055);
+}
+
+:root.light {
+  color-scheme: light;
+  --bg: #f4f1eb;
+  --bg-soft: #ebe8e0;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --surface-muted: rgba(22, 31, 48, 0.045);
+  --border: rgba(42, 56, 80, 0.12);
+  --border-strong: rgba(43, 129, 177, 0.22);
+  --text: #172033;
+  --text-muted: rgba(23, 32, 51, 0.68);
+  --text-soft: rgba(23, 32, 51, 0.48);
+  --accent: #137da6;
+  --accent-2: #22875d;
+  --accent-3: #a66c1a;
+  --danger: #b6324b;
+  --glow: rgba(19, 125, 166, 0.16);
+  --shadow-soft: 0 20px 56px rgba(28, 42, 66, 0.11);
+  --shadow-hover: 0 26px 68px rgba(28, 42, 66, 0.16);
+  --grid-line: rgba(42, 56, 80, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 24rem),
+    radial-gradient(circle at 84% 12%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 22rem),
+    radial-gradient(circle at 72% 78%, color-mix(in srgb, var(--accent-3) 9%, transparent), transparent 24rem),
+    var(--bg);
+  color: var(--text);
+  transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1), color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  transition-duration: 260ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
+}
+
+@layer components {
+  .app-bg {
+    background:
+      radial-gradient(circle at 8% 16%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 28rem),
+      radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 26rem),
+      linear-gradient(180deg, var(--bg), var(--bg-soft));
+    color: var(--text);
+  }
+
+  .glass {
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface-strong), var(--surface));
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(22px);
+    transition:
+      background 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .interactive-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .glow-button {
+    border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent-2) 12%, transparent));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 5%, transparent) inset, 0 14px 32px var(--glow);
+    color: var(--text);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1), background 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glow-button:hover {
+    border-color: color-mix(in srgb, var(--accent-2) 52%, transparent);
+    box-shadow: 0 18px 42px var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .section-shell {
+    width: min(1180px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+
+  .panel-grid {
+    background-size: 34px 34px;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  }
+
+  .text-primary {
+    color: var(--text);
+  }
+
+  .text-secondary {
+    color: var(--text-muted);
+  }
+
+  .text-tertiary {
+    color: var(--text-soft);
+  }
+
+  .surface-muted {
+    background: var(--surface-muted);
+  }
+
+  .border-token {
+    border-color: var(--border);
+  }
+
+  .field {
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text);
+    transition: border-color 260ms cubic-bezier(0.22, 1, 0.36, 1), background 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .field:focus,
+  .field:focus-within {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .table-row {
+    transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .table-row:hover {
+    background: var(--surface-muted);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes pulse-line {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  35%, 70% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root.light .bg-graphite,
+:root.light .bg-midnight {
+  background-color: var(--bg) !important;
+}
+
+:root.light [class*="bg-white/"] {
+  background-color: var(--surface-muted) !important;
+}
+
+:root.light [class*="border-white/"] {
+  border-color: var(--border) !important;
+}
+
+:root.light [class*="text-white"] {
+  color: var(--text-muted) !important;
+}
+
+:root.light .text-primary,
+:root.light h1,
+:root.light h2,
+:root.light h3,
+:root.light h4,
+:root.light strong {
+  color: var(--text) !important;
+}
+
+:root.light .text-secondary,
+:root.light p {
+  color: var(--text-muted);
+}
